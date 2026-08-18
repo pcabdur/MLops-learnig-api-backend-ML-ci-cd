@@ -17,11 +17,22 @@ app = FastAPI(
     description="Machine learning inference API",
     version="1.0.0",
 )
+
+
+# --------------------------------------------------
+# CORS
+# --------------------------------------------------
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        # Vite development server
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+
+        # Docker/Nginx frontend
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
     ],
     allow_credentials=True,
     allow_methods=["*"],
